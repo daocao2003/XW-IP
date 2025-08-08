@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨境电商企业知识产权保护评价体系（含企业自评）</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; margin: 24px; }
+  h1 { font-size: 22px; margin-bottom: 8px; }
+  .desc { color: #555; margin-bottom: 16px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+  th { background: #f5f5f5; }
+  .right { text-align: right; }
+  .controls { display:flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 20px; align-items: center; }
+  button { padding: 8px 12px; border: 1px solid #ccc; background: #fafafa; cursor: pointer; border-radius: 6px; }
+  button:hover { background: #f0f0f0; }
+  .totals { margin-top: 10px; font-weight: bold; }
+  .muted { color: #888; }
+  input.score-input { width: 90px; }
+  @media (max-width: 900px) { .optional-col { display:none; } }
+</style>
+</head>
+<body>
+  <h1>跨境电商企业知识产权保护评价体系（含企业自评）</h1>
+  <div class="desc">表头顺序：<b>一级指标｜二级指标｜三级指标｜评分内容｜评分标准｜分值｜企业自评</b>。填写“企业自评”后自动汇总；数据保存在浏览器本地。</div>
+
+  <div class="controls">
+    <label>筛选一级指标：
+      <select id="catFilter"><option value="">（全部）</option></select>
+    </label>
+    <button id="clearBtn">清空自评</button>
+    <button id="exportBtn">导出为CSV</button>
+    <span class="muted" id="hint"></span>
+  </div>
+
+  <table id="scoreTable">
+    <thead>
+      <tr>
+        <th>一级指标</th>
+        <th>二级指标</th>
+        <th>三级指标</th>
+        <th>评分内容</th>
+        <th>评分标准</th>
+        <th class="right">分值</th>
+        <th class="right">企业自评</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权创造、权利申请、管理、运用和保护制度</td>
+      <td>有完整的制度文件</td>
+      <td>提供相关制度建立的证明材料得1分，最多得3分</td>
+      <td class="max right">4</td>
+      <td class="right"><input type="number" id="self_0" class="score-input" min="0" step="0.5" max="4" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权创造、权利申请、管理、运用和保护制度</td>
+      <td>制度执行良好并及时更新</td>
+      <td>提交执行日志/工作报告/版本更新记录等证明材料即可得1分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_1" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权风险监测制度</td>
+      <td>建立风险监测机制</td>
+      <td>提供相关制度建立的证明材料得1分，最多得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_2" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权风险监测制度</td>
+      <td>定期进行风险评估</td>
+      <td>有实际风险评估的记录即可得1分，定期评估可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_3" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权风险监测制度</td>
+      <td>有应对措施</td>
+      <td>有相应应对措施的即可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_4" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权纠纷处理制度</td>
+      <td>有明确的处理流程</td>
+      <td>有相关的流程规范的即可得1分，流程完善可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_5" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权纠纷处理制度</td>
+      <td>有专门的处理团队</td>
+      <td>设置专门的纠纷处理部门的即可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_6" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权培训制度</td>
+      <td>有年度培训计划</td>
+      <td>提供年度培训计划和培训记录即可得1分，计划合理得2分</td>
+      <td class="max right">3</td>
+      <td class="right"><input type="number" id="self_7" class="score-input" min="0" step="0.5" max="3" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权培训制度</td>
+      <td>培训内容全面</td>
+      <td>提供详细的培训大纲或者其他培训材料的即可得1分，内容全面得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_8" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>管理制度建设</td>
+      <td>知识产权培训制度</td>
+      <td>培训效果良好</td>
+      <td>有培训人员反馈即可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_9" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>外部风险识别能力</td>
+      <td>了解目标市场知识产权法律法规，了解目标市场相关政策</td>
+      <td>提供目标市场的知识产权法律法规清单即可得2分，清单内容完善可得4分</td>
+      <td class="max right">4</td>
+      <td class="right"><input type="number" id="self_10" class="score-input" min="0" step="0.5" max="4" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>外部风险识别能力</td>
+      <td>掌握司法程序和部门架构，分析司法裁判倾向</td>
+      <td>提供目标国司法系统结构图或者相关案例调研报告即可得3分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_11" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>外部风险识别能力</td>
+      <td>评估知识产权执法环境，掌握行政部门架构</td>
+      <td>提供目标国行政部门结构图或者相关案例调研报告即可得3分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_12" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>外部风险识别能力</td>
+      <td>分析保护主义产业政策，评估高科技产业知识产权密集度，评估知识产权内容与当地文化冲突</td>
+      <td>提供目标国相关产业的政策调研报告或者查询报告即可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_13" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>外部风险识别能力</td>
+      <td>分析竞争对手知识产权状况</td>
+      <td>提供目标国竞争企业的调研报告或者查询报告即可得3分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_14" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>内部风险识别能力</td>
+      <td>知识产权申请时效性，知识产权数量充足性，知识产权质量</td>
+      <td>根据相关知识产权权属文件或者证书，根据种类、数量、申请时间、目前的法律状态来赋权评分，该部分最高分为4分</td>
+      <td class="max right">5</td>
+      <td class="right"><input type="number" id="self_15" class="score-input" min="0" step="0.5" max="5" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>内部风险识别能力</td>
+      <td>知识产权预警监控能力</td>
+      <td>根据可监控的知识产权类型赋权评分，最多为1分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_16" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>内部风险识别能力</td>
+      <td>知识产权存证能力</td>
+      <td>提供区块链、时间戳等存在技术运用的记录即可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_17" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>内部风险识别能力</td>
+      <td>跨境电商活动中的数据保护措施，分析各国/地区数据保护和隐私法规遵守情况，企业数据保护政策的有效性，个人数据处理的安全措施</td>
+      <td>提供企业数据自身的保护政策即可得2分，提供个人数据得保护政策即可得2分；两项均提供可得4分</td>
+      <td class="max right">4</td>
+      <td class="right"><input type="number" id="self_18" class="score-input" min="0" step="0.5" max="4" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口前风险防范措施</td>
+      <td>进出口商品的选定标准</td>
+      <td>提供目标市场的分析报告、消费者需求调研报告、竞品分析报告等任一相关分析报告材料即可得2分</td>
+      <td class="max right">3</td>
+      <td class="right"><input type="number" id="self_19" class="score-input" min="0" step="0.5" max="3" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口前风险防范措施</td>
+      <td>知识产权布局完善</td>
+      <td>提供知识产权战略文档、海外商标申请记录或者FTO分析报告等材料即可得1分，布局完善可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_20" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口前风险防范措施</td>
+      <td>申请海关备案</td>
+      <td>提供目标国海关申请知识产权备案记录即可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_21" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口前风险防范措施</td>
+      <td>获取侵权分析意见</td>
+      <td>提供目标国当地的律所、服务机构的专业人员对进出口商品出具的知识产权出具意见书等即可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_22" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口前风险防范措施</td>
+      <td>运用其他权利保护方式</td>
+      <td>不限于对版权作品进行加密、保留原稿等方式，每种方式可得1分，最多为2分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_23" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口后风险防范措施</td>
+      <td>合规经营</td>
+      <td>提供合规、违规事件记录和处理报告等材料即可得1分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_24" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口后风险防范措施</td>
+      <td>关注政策动态</td>
+      <td>提供政策信息来源清单（如官方网站、行业协会、专业服务等）即可得2分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_25" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权管理体系</td>
+      <td>风险识别与防范</td>
+      <td>进出口后风险防范措施</td>
+      <td>注重证据保存</td>
+      <td>提供数据备份、合同管理等相关文件的保存指南或者规范等材料即可得2分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_26" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>技术保护手段</td>
+      <td>制定知识产权目标与战略</td>
+      <td>知识产权战略完善</td>
+      <td>提供知识产权战略与目标文件即可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_27" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>技术保护手段</td>
+      <td>知识产权管理团队</td>
+      <td>设立知识产权管理人员岗位</td>
+      <td>设立知识产权管理人员兼职或专职岗位均可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_28" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>技术保护手段</td>
+      <td>知识产权资源管理</td>
+      <td>建立企业知识产权台账</td>
+      <td>根据权属文件的管理情况赋权评分，最多为3分。权属文件包括但不限于：
+a）知识产权证书，包括专利证书、版权登记证书、商标注册证等；
+b）签订的知识产权合同、授权协议；
+c）海关报关单、质量检验证书；
+d）知识产权承诺书。</td>
+      <td class="max right">3</td>
+      <td class="right"><input type="number" id="self_29" class="score-input" min="0" step="0.5" max="3" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>技术保护手段</td>
+      <td>知识产权监测及预警</td>
+      <td>监测及预警范围广泛，监测及预警及时准确</td>
+      <td>根据监测的专利、商标、版权等种类，产品开发、市场推广、供应链合作等各环节的预警情况来赋权评分，最多为2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_30" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>技术保护手段</td>
+      <td>新技术应用</td>
+      <td>应用新技术保护知识产权，持续优化和更新</td>
+      <td>根据目前用到的AI、知识产权技术等相关技术赋权评分，最多为3分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_31" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>培训与宣传</td>
+      <td>员工培训</td>
+      <td>培训覆盖率</td>
+      <td>根据员工参见培训的人次、规模赋权评分，最多为2分，可以提供培训照片</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_32" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>培训与宣传</td>
+      <td>宣传分享</td>
+      <td>定期案例与实践分享</td>
+      <td>案例分享得1分；实践分享得1分；两项都满足可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_33" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>证据收集和保存措施</td>
+      <td>证据固定的及时性</td>
+      <td>根据证据固定政策文档、证据固定责任分配和时间要求表等材料赋权评分，最多为2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_34" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>证据收集和保存措施</td>
+      <td>证据固定的方法</td>
+      <td>根据时间戳技术、数字签名、电子公证等证据固定方式应用的记录赋权评分，最多为2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_35" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>证据收集和保存措施</td>
+      <td>证据类型的全面性</td>
+      <td>根据证据覆盖的种类赋权评分，最多为2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_36" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>多元化纠纷解决方案</td>
+      <td>积极配合</td>
+      <td>根据回复侵权通知时的情况评分，回复及时得1分，按标准回复得1分，2项要求均满足得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_37" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>多元化纠纷解决方案</td>
+      <td>平台投诉、发函等</td>
+      <td>提供向电商平台投诉、发函的记录即可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_38" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>多元化纠纷解决方案</td>
+      <td>参与仲裁、诉讼等</td>
+      <td>提供仲裁或者诉讼的记录即可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_39" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>多元化纠纷解决方案</td>
+      <td>向行业组织、政府等寻求帮助</td>
+      <td>提供通过协商和解方式解决纠纷的，或请求保护中心、行业协会、其他调解组织调解的记录即可得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_40" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>多元化纠纷解决方案</td>
+      <td>有成功案例</td>
+      <td>提供成功的代表案例即可得2分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_41" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>专业应对团队</td>
+      <td>团队配置合理</td>
+      <td>提供纠纷解决团队的结构即可得1分，结构完整合理得2分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_42" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>纠纷快速响应机制</td>
+      <td>24小时响应体系</td>
+      <td>提供证明建立24小时响应体系的材料即可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_43" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权保护措施</td>
+      <td>纠纷应对机制</td>
+      <td>纠纷快速响应机制</td>
+      <td>明确的处理流程</td>
+      <td>提供纠纷处理流程材料即可得1分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_44" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权合规与协作</td>
+      <td>对外合作</td>
+      <td>行业组织合作</td>
+      <td>积极参与行业活动</td>
+      <td>提供参加行业相关活动的报道即可得1分</td>
+      <td class="max right">2</td>
+      <td class="right"><input type="number" id="self_45" class="score-input" min="0" step="0.5" max="2" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权合规与协作</td>
+      <td>对外合作</td>
+      <td>行业组织合作</td>
+      <td>与行业组织合作</td>
+      <td>提供与行业组织合作的记录或者报道即可得2分</td>
+      <td class="max right">1</td>
+      <td class="right"><input type="number" id="self_46" class="score-input" min="0" step="0.5" max="1" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权合规与协作</td>
+      <td>国际规则遵守</td>
+      <td>了解相关国际条约和规则</td>
+      <td>全面了解国际规则，定期更新知识</td>
+      <td>根据贸易法规汇编、各国海关相关手册、主要电商平台规则等以及上述相应规则的信息来源清单赋权评分，最多为3分</td>
+      <td class="max right">3</td>
+      <td class="right"><input type="number" id="self_47" class="score-input" min="0" step="0.5" max="3" placeholder="0"></td>
+    </tr>
+    
+    <tr>
+      <td>知识产权合规与协作</td>
+      <td>国际规则遵守</td>
+      <td>遵守相关国际条约和规则</td>
+      <td>严格遵守国际规则，有相关合规记录</td>
+      <td>根据海关申报记录、进出口许可证、商标注册证书、专利文件、版权授权协议等其他合规文件赋权评分，最多为4分</td>
+      <td class="max right">4</td>
+      <td class="right"><input type="number" id="self_48" class="score-input" min="0" step="0.5" max="4" placeholder="0"></td>
+    </tr>
+    
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="5" class="right">总分上限：</td>
+        <td id="maxTotal" class="right">0</td>
+        <td id="selfTotal" class="right">0</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="totals" id="catBreakdown"></div>
+
+<script>
+(function() {
+  const table = document.getElementById('scoreTable');
+  const inputs = Array.from(table.querySelectorAll('.score-input'));
+  const maxTotalEl = document.getElementById('maxTotal');
+  const selfTotalEl = document.getElementById('selfTotal');
+  const catFilter = document.getElementById('catFilter');
+  const clearBtn = document.getElementById('clearBtn');
+  const exportBtn = document.getElementById('exportBtn');
+  const hint = document.getElementById('hint');
+  const KEY_PREFIX = 'ip-eval-singlefile-v2-';
+  // Restore
+  inputs.forEach(inp => {
+    const key = KEY_PREFIX + inp.id;
+    const v = localStorage.getItem(key);
+    if (v !== null) inp.value = v;
+    inp.addEventListener('input', () => {
+      const val = inp.value;
+      if (val === '') localStorage.removeItem(key);
+      else localStorage.setItem(key, val);
+      updateTotals();
+    });
+  });
+  // Category filter
+  const catIdx = 0;
+  const cats = Array.from(new Set(Array.from(table.querySelectorAll('tbody tr'))
+                    .map(tr => tr.children[catIdx].textContent.trim())
+                    .filter(Boolean))).sort();
+  cats.forEach(c => {
+    const opt = document.createElement('option'); opt.value = c; opt.textContent = c;
+    catFilter.appendChild(opt);
+  });
+  catFilter.addEventListener('change', () => {
+    const want = catFilter.value.trim();
+    Array.from(table.querySelectorAll('tbody tr')).forEach(tr => {
+      const c = tr.children[catIdx].textContent.trim();
+      tr.style.display = (!want || c === want) ? '' : 'none';
+    });
+    updateTotals();
+  });
+  clearBtn.addEventListener('click', () => {
+    if (!confirm('确定清空所有“企业自评”吗？')) return;
+    inputs.forEach(inp => { inp.value=''; localStorage.removeItem(KEY_PREFIX + inp.id); });
+    updateTotals();
+  });
+  function updateTotals() {
+    const visibleRows = Array.from(table.querySelectorAll('tbody tr')).filter(tr => tr.style.display !== 'none');
+    let maxT = 0, selfT = 0;
+    visibleRows.forEach(tr => {
+      const max = parseFloat(tr.querySelector('.max').textContent) || 0;
+      maxT += max;
+      const v = parseFloat(tr.querySelector('.score-input').value);
+      if (!isNaN(v)) selfT += v;
+    });
+    maxTotalEl.textContent = maxT.toFixed(1);
+    selfTotalEl.textContent = selfT.toFixed(1);
+    // breakdown
+    const sumByCat = new Map();
+    const maxByCat = new Map();
+    visibleRows.forEach(tr => {
+      const cat = tr.children[0].textContent.trim() || '未分类';
+      const max = parseFloat(tr.querySelector('.max').textContent) || 0;
+      const v = parseFloat(tr.querySelector('.score-input').value);
+      maxByCat.set(cat, (maxByCat.get(cat) || 0) + max);
+      if (!isNaN(v)) sumByCat.set(cat, (sumByCat.get(cat) || 0) + v);
+    });
+    const wrap = document.getElementById('catBreakdown');
+    wrap.innerHTML = '';
+    Array.from(maxByCat.keys()).forEach(k => {
+      const v = sumByCat.get(k) || 0;
+      const mv = maxByCat.get(k) || 0;
+      const div = document.createElement('div');
+      div.textContent = k + '：' + v.toFixed(1) + ' / ' + mv.toFixed(1);
+      wrap.appendChild(div);
+    });
+  }
+  exportBtn.addEventListener('click', () => {
+    const rows = Array.from(table.querySelectorAll('tbody tr')).filter(tr => tr.style.display !== 'none');
+    const headers = ['一级指标','二级指标','三级指标','评分内容','评分标准','分值','企业自评'];
+    const csvRows = [headers.join(',')];
+    rows.forEach(tr => {
+      const tds = Array.from(tr.children);
+      const vals = [
+        tds[0].textContent.trim(),
+        tds[1].textContent.trim(),
+        tds[2].textContent.trim(),
+        tds[3].textContent.trim().replace(/\n/g,' '),
+        tds[4].textContent.trim().replace(/\n/g,' '),
+        tds[5].textContent.trim(),
+        tr.querySelector('.score-input').value || ''
+      ];
+      const esc = vals.map(v => '"' + v.replace(/"/g,'""') + '"');
+      csvRows.push(esc.join(','));
+    });
+    const blob = new Blob([csvRows.join('\n')], {type: 'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '企业自评_导出.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  hint.textContent = '已加载 49 条指标；企业自评范围：0 ~ 对应“分值”。';
+  updateTotals();
+})();
+</script>
+</body>
+</html>
